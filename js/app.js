@@ -1,7 +1,7 @@
 /* ParkWindow — app logic: routing, i18n, map, availability, booking flow, pages. */
 (function () {
   "use strict";
-  const { NURLY_TAU, PRICE, HOST_SHARE, BUFFER, BAYS, sampleBookings, DEMO_START } = window.PW_DATA;
+  const { NURLY_TAU, PRICE, FARES, EXTRA_HOUR, CITY_LOT, fare, HOST_SHARE, BUFFER, BAYS, sampleBookings, DEMO_START } = window.PW_DATA;
   const DAY_START = 6 * 60, DAY_END = 24 * 60;
 
   /* ---------- Icons (Lucide-style, 24px grid, 2px stroke) ---------- */
@@ -54,8 +54,11 @@
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
   const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
   const todayStr = () => ymd(new Date());
-  const money = (n) => `${Math.round(n).toLocaleString(state.lang === "ru" ? "ru-RU" : "en-US").replace(/ /g, " ")} ₸`;
+  const money = (n) => `${Math.round(n).toLocaleString(state.lang === "ru" ? "ru-RU" : "en-US").replace(/\s/g, "\u00a0")}\u00a0₸`;
   const hoursOf = (s, e) => (e - s) / 60;
+  const winFare = () => fare(Math.max(0, hoursOf(state.start, state.end)));
+  // "2 hours · 190 ₸ per hour", or the 1-hour minimum note for shorter stays
+  const fareLine = (h) => t("card.total", t("hours", h), h >= 1 ? money(fare(h) / h) : null);
 
   function t(key, ...args) {
     const d = window.I18N[state.lang] || window.I18N.en;
@@ -162,7 +165,7 @@
   }
 
   /* ---------- Routing ---------- */
-  const ROUTES = ["map", "how", "hosts", "business", "bookings"];
+  const ROUTES = ["map", "how", "pricing", "hosts", "business", "bookings"];
   function route(first) {
     const parts = location.hash.replace(/^#\/?/, "").split("/");
     const r = parts[0] || "map";
@@ -180,12 +183,13 @@
     if (state.route === "map") { setTimeout(() => map && map.invalidateSize(), 0); }
     else if (!first) { window.scrollTo(0, 0); }
     if (!first) $("#main").focus({ preventScroll: true });
-    const titles = { map: t("nav.map"), how: t("nav.how"), hosts: t("nav.hosts"), business: t("nav.business"), bookings: t("nav.bookings") };
+    const titles = { map: t("nav.map"), how: t("nav.how"), pricing: t("nav.pricing"), hosts: t("nav.hosts"), business: t("nav.business"), bookings: t("nav.bookings") };
     document.title = `${titles[state.route]} · ParkWindow`;
   }
   function renderRoute() {
     if (state.route === "map") renderMap();
     if (state.route === "how") renderHow();
+    if (state.route === "pricing") renderPricing();
     if (state.route === "hosts") renderHosts();
     if (state.route === "business") renderBusiness();
     if (state.route === "bookings") renderBookings();
@@ -254,7 +258,7 @@
     return L.divIcon({
       className: "pin-wrap", iconSize: [0, 0],
       html: free || sel
-        ? `<div class="pin ${free ? "free" : "busy"} ${sel ? "sel" : ""}"><span class="pin-dot"></span>${bay.id} · <b>${PRICE} ₸</b></div>`
+        ? `<div class="pin ${free ? "free" : "busy"} ${sel ? "sel" : ""}"><span class="pin-dot"></span>${bay.id} · <b>${money(winFare())}</b></div>`
         : `<div class="pin busy">${icon("clock")}${bay.id}</div>`
     });
   }
@@ -582,7 +586,7 @@
             ${res.ok ? `<span class="status status-free">${icon("check")}${esc(t("map.freeFor", fmt(state.start), fmt(state.end)))}</span>`
                      : `<span class="status status-busy">${icon("clock")}${esc(t("map.busyFor"))}</span>`}
           </span>
-          <span class="bay-price">${PRICE} ₸<small>${esc(t("map.perHour"))}</small></span>
+          <span class="bay-price">${money(winFare())}<small>${esc(t("map.forH", t("hours", Math.max(0, hoursOf(state.start, state.end)))))}</small></span>
         </button></li>`).join("");
     }
     rows.forEach(({ bay, res }) => markers[bay.id] && markers[bay.id].setIcon(pinIcon(bay, res.ok, state.selected === bay.id)));
@@ -641,7 +645,7 @@
     card.hidden = false;
     const res = check(bay, state.date, state.start, state.end);
     const hrs = hoursOf(state.start, state.end);
-    const total = Math.max(0, hrs) * PRICE;
+    const total = fare(Math.max(0, hrs));
     const head = `<div class="card-top"><span class="bay-no">${bay.id}</span><div><h2>${esc(bay.addr[state.lang])}</h2><p>${esc(t("type." + bay.type))} · ${esc(dateLabel(state.date))}</p></div>
       <button type="button" class="icon-btn" data-act="close" aria-label="${esc(t("card.close"))}">${icon("x")}</button></div>`;
     const steps = (n) => `<div class="steps" aria-hidden="true">${[1, 2, 3].map((i) => `<span class="${i <= n ? "on" : ""}"></span>`).join("")}</div>`;
@@ -665,7 +669,7 @@
           <label class="field"><span>${esc(t("map.leave"))}</span><select data-act="ce">${timeOptions(DAY_START + 30, DAY_END, state.end)}</select></label>
         </div>
         <div class="card-foot">${noticeHTML(res)}
-        <div class="total"><div><small>${esc(t("card.total", t("hours", Math.max(0, hrs))))}</small><strong>${money(total)}</strong></div>
+        <div class="total"><div><small>${esc(fareLine(Math.max(0, hrs)))}</small><strong>${money(total)}</strong></div>
           <button type="button" class="btn btn-primary" data-act="reserve" ${res.ok ? "" : "disabled"}>${esc(t("card.reserve"))} ${bay.id}</button></div></div>`;
     }
 
@@ -692,7 +696,7 @@
           <div><dt>${esc(t("book.date"))}</dt><b>${esc(dateLabel(state.date))}</b></div>
           <div><dt>${esc(t("book.time"))}</dt><b>${fmt(state.start)}–${fmt(state.end)}</b></div>
           <div><dt>${esc(t("book.car"))}</dt><b>${esc(state.form.plate)}</b></div>
-          <div><dt>${esc(t("book.price"))}</dt><b>${esc(t("card.total", t("hours", hrs)))}</b></div>
+          <div><dt>${esc(t("book.price"))}</dt><b>${esc(fareLine(hrs))}</b></div>
           <div class="sum"><dt>${esc(t("book.total"))}</dt><b>${money(total)}</b></div>
         </dl>
         ${state.errors.pay ? `<div class="notice notice-err">${icon("alert")}<span>${esc(state.errors.pay)}</span></div>` : `<div class="notice notice-info">${icon("info")}<span>${esc(t("book.payNote"))}</span></div>`}
@@ -771,7 +775,7 @@
       let code = "PW-"; for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
       const b = { id: Date.now().toString(36), code, bayId: bay.id, date: state.date, start: state.start, end: state.end,
         plate: state.form.plate.trim(), name: state.form.name.trim(), phone: state.form.phone.trim(),
-        total: hoursOf(state.start, state.end) * PRICE, status: "confirmed", created: Date.now() };
+        total: fare(hoursOf(state.start, state.end)), status: "confirmed", created: Date.now() };
       const all = getBookings(); all.push(b); saveBookings(all);
       state.lastId = b.id; state.step = "pass";
       renderMap();
@@ -816,13 +820,43 @@
           <div><h3>${esc(t("how.before"))}</h3><p>${esc(t("how.beforeP"))}</p></div>
           <div><h3>${esc(t("how.wrong"))}</h3><p>${esc(t("how.wrongP"))}</p></div>
           <div><h3>${esc(t("how.lateT"))}</h3><ul>${t("how.late").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div><h3>${esc(t("how.priceT"))}</h3><p>${esc(t("how.priceL"))}</p></div>
+          <div><h3>${esc(t("how.priceT"))}</h3><p>${esc(t("how.priceL"))} <a href="#/pricing">${esc(t("how.priceLink"))}</a></p></div>
         </div></section>
       <div class="cta-band"><div><h2>${esc(t("how.ctaT"))}</h2><p>${esc(t("how.ctaP"))}</p></div><a class="btn btn-primary" href="#/map">${esc(t("how.cta"))}${icon("arrow")}</a></div>
       ${footer()}
     </div>`;
   }
   const footer = () => `<footer class="footer"><span>${esc(t("foot.left"))}</span><span>${esc(t("foot.right"))}</span></footer>`;
+
+  /* ========== PRICING ========== */
+  function renderPricing() {
+    const el = $('[data-view="pricing"]');
+    const sel = Math.max(0, hoursOf(state.start, state.end));
+    const row = (h) => {
+      const f = FARES[h], city = CITY_LOT * h, diff = city - f;
+      const cmp = diff < 0 ? t("pr.more", money(-diff)) : t("pr.saves", money(diff), Math.round((diff / city) * 100));
+      return `<tr class="${h === sel ? "pr-sel" : ""}"><th scope="row">${esc(t("hours", h))}${h === sel ? `<span class="pr-yours">${esc(t("pr.yours"))}</span>` : ""}</th>
+        <td class="n">${money(f)}</td><td class="n">${money(f / h)}</td><td class="n">${money(city)}</td>
+        <td class="${diff < 0 ? "pr-more" : "pr-save"}">${esc(cmp)}</td></tr>`;
+    };
+    const ex = [1.5, 5, 6].map((h) => `<li><span>${esc(t("hours", h))}</span><b>${money(fare(h))}</b></li>`).join("");
+    el.innerHTML = `<div class="wrap">
+      <header class="page-head"><h1>${esc(t("pr.title"))}</h1><p>${esc(t("pr.lead"))}</p></header>
+      <section class="block"><h2>${esc(t("pr.tableT"))}</h2><p class="lead">${esc(t("pr.tableL", money(CITY_LOT)))}</p>
+        <div class="block-body"><div class="t-scroll"><table class="t t-wide pr-table">
+          <thead><tr><th scope="col">${esc(t("pr.cBooked"))}</th><th class="n" scope="col">${esc(t("pr.cFare"))}</th><th class="n" scope="col">${esc(t("pr.cPer"))}</th><th class="n" scope="col">${esc(t("pr.cCity"))}</th><th scope="col">${esc(t("pr.cCmp"))}</th></tr></thead>
+          <tbody>${[1, 2, 3, 4].map(row).join("")}</tbody></table></div>
+          <p class="source">${esc(t("pr.src"))}</p></div></section>
+      <section class="block"><h2>${esc(t("pr.rulesT"))}</h2>
+        <div class="block-body rows">
+          ${t("pr.rules", money(PRICE), money(EXTRA_HOUR)).map((r) => `<div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join("")}
+          <div><h3>${esc(t("pr.exT"))}</h3><ul class="pr-ex">${ex}</ul></div>
+        </div></section>
+      <div class="cta-band"><div><h2>${esc(t("pr.ctaT"))}</h2><p>${esc(t("pr.ctaP"))}</p></div><a class="btn btn-primary" href="#/map">${esc(t("how.cta"))}${icon("arrow")}</a></div>
+      ${footer()}
+    </div>`;
+    hydrateIcons(el);
+  }
 
   /* ========== HOSTS ========== */
   const calc = { h: 3, d: 20 };
@@ -860,8 +894,8 @@
     hydrateIcons(el);
     const upd = () => {
       $("#vH").textContent = calc.h; $("#vD").textContent = calc.d;
-      $("#calcOut").textContent = money(calc.h * calc.d * PRICE * HOST_SHARE);
-      $("#calcF").textContent = t("hosts.formula", calc.h, calc.d);
+      $("#calcOut").textContent = money(fare(calc.h) * HOST_SHARE * calc.d);
+      $("#calcF").textContent = t("hosts.formula", t("hours", calc.h), calc.d, money(fare(calc.h)), money(fare(calc.h) * HOST_SHARE));
     };
     $("#rH").oninput = (e) => { calc.h = +e.target.value; upd(); };
     $("#rD").oninput = (e) => { calc.d = +e.target.value; upd(); };
@@ -999,7 +1033,7 @@
       const next = sch.booked.find((x) => x.s < ne && x.e > b.end);
       if (next) { toast(t("bk.cantExtend", t("bk.rNext", fmt(next.s)))); return; }
       if (ne > sch.close) { toast(t("bk.cantExtend", t("bk.rHost", fmt(sch.hostBack)))); return; }
-      b.end = ne; b.total = hoursOf(b.start, b.end) * PRICE; saveBookings(all); renderBookings(); toast(t("bk.extended", fmt(ne)));
+      b.end = ne; b.total = fare(hoursOf(b.start, b.end)); saveBookings(all); renderBookings(); toast(t("bk.extended", fmt(ne)));
     }
     if (btn.dataset.bk === "map") {
       state.date = b.date; state.start = b.start; state.end = b.end; state.selected = b.bayId; state.step = "view";
@@ -1016,7 +1050,7 @@
     if (l && l.dataset.lang !== state.lang) {
       state.lang = l.dataset.lang; store.set("pw.lang", state.lang);
       applyStatic(); renderRoute();
-      const titles = { map: t("nav.map"), how: t("nav.how"), hosts: t("nav.hosts"), business: t("nav.business"), bookings: t("nav.bookings") };
+      const titles = { map: t("nav.map"), how: t("nav.how"), pricing: t("nav.pricing"), hosts: t("nav.hosts"), business: t("nav.business"), bookings: t("nav.bookings") };
       document.title = `${titles[state.route]} · ParkWindow`;
     }
     if (!e.target.closest("#nav") && !e.target.closest("#menuBtn")) closeMenu();

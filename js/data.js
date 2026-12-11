@@ -2,7 +2,18 @@
    Bays, hosts and addresses are demo data, not real listings. */
 window.PW_DATA = (function () {
   const NURLY_TAU = [43.23194, 76.95333];
-  const PRICE = 300;          // KZT per hour, flat (business plan)
+  const PRICE = 300;          // KZT, first hour (pricing plan)
+  // Pricing plan: fare for whole booked hours. Longer stays cost less per hour.
+  const FARES = { 1: 300, 2: 380, 3: 540, 4: 680 };
+  const EXTRA_HOUR = 170;     // each hour past 4, at the 4-hour rate
+  const CITY_LOT = 200;       // city lot 4801, KZT per hour, for comparison
+  // Fare for any length in hours: 1-hour minimum, half hours priced halfway between whole hours.
+  function fare(hours) {
+    if (!(hours > 0)) return 0;
+    const at = (n) => (n <= 1 ? FARES[1] : n <= 4 ? FARES[n] : FARES[4] + (n - 4) * EXTRA_HOUR);
+    const lo = Math.floor(hours), hi = Math.ceil(hours);
+    return Math.round(lo === hi ? at(lo) : at(lo) + (at(hi) - at(lo)) * (hours - lo));
+  }
   const HOST_SHARE = 0.8;     // host receives 80%
   const BUFFER = 15;          // minutes kept free before the host returns
 
@@ -73,5 +84,5 @@ window.PW_DATA = (function () {
   // Default point A for directions: a far, well-known place so the demo always shows a real drive.
   const DEMO_START = { lat: 43.2700, lng: 76.9440 };
 
-  return { NURLY_TAU, PRICE, HOST_SHARE, BUFFER, BAYS, sampleBookings, DEMO_START };
+  return { NURLY_TAU, PRICE, FARES, EXTRA_HOUR, CITY_LOT, fare, HOST_SHARE, BUFFER, BAYS, sampleBookings, DEMO_START };
 })();
