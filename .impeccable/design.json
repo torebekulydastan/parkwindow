@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T01:00:00Z",
+  "title": "Design System: ParkWindow",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#ffffff", "cssVar": "--bg" },
+      "ground-soft": { "role": "neutral", "displayName": "Ground Soft", "canonical": "#f5f7fa", "cssVar": "--bg-2" },
+      "ground-sunk": { "role": "neutral", "displayName": "Ground Sunk", "canonical": "#eef1f5", "cssVar": "--bg-3" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#e4e8ee", "cssVar": "--line" },
+      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "#d3d9e1", "cssVar": "--line-2" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0f172a", "cssVar": "--ink", "tonalRamp": ["#0f172a", "#3c4a5e", "#5f6b7d", "#8b95a5", "#d3d9e1", "#e4e8ee", "#eef1f5", "#f5f7fa"] },
+      "ink-secondary": { "role": "neutral", "displayName": "Ink Secondary", "canonical": "#3c4a5e", "cssVar": "--ink-2" },
+      "ink-muted": { "role": "neutral", "displayName": "Ink Muted", "canonical": "#5f6b7d", "cssVar": "--ink-3" },
+      "signal-blue": { "role": "primary", "displayName": "Signal Blue", "canonical": "#2350c8", "cssVar": "--blue", "tonalRamp": ["#0f2259", "#172f7d", "#1b3f9f", "#2350c8", "#4f74d6", "#8aa4e6", "#dbe4fb", "#eef2fd"] },
+      "signal-blue-deep": { "role": "primary", "displayName": "Signal Blue Deep", "canonical": "#1b3f9f", "cssVar": "--blue-700" },
+      "signal-blue-wash": { "role": "primary", "displayName": "Signal Blue Wash", "canonical": "#eef2fd", "cssVar": "--blue-50" },
+      "signal-blue-tint": { "role": "primary", "displayName": "Signal Blue Tint", "canonical": "#dbe4fb", "cssVar": "--blue-100" },
+      "free-green": { "role": "status", "displayName": "Free Green", "canonical": "#0b7a36", "cssVar": "--green", "tonalRamp": ["#06391a", "#095a29", "#0b7a36", "#2e9a58", "#6cbf8c", "#b9dfc6", "#d5eedd", "#e6f5eb"] },
+      "free-green-wash": { "role": "status", "displayName": "Free Green Wash", "canonical": "#e6f5eb", "cssVar": "--green-bg" },
+      "warning-amber": { "role": "status", "displayName": "Warning Amber", "canonical": "#8a4b00", "cssVar": "--amber", "tonalRamp": ["#3f2300", "#633600", "#8a4b00", "#b56a0a", "#e09a3a", "#f6c983", "#ffe8c2", "#fff4e0"] },
+      "warning-amber-wash": { "role": "status", "displayName": "Warning Amber Wash", "canonical": "#fff4e0", "cssVar": "--amber-bg" },
+      "conflict-red": { "role": "status", "displayName": "Conflict Red", "canonical": "#b42318", "cssVar": "--red", "tonalRamp": ["#4f0f0a", "#7f1a12", "#b42318", "#d4483c", "#e98a81", "#f5c3be", "#fadad6", "#fdecea"] },
+      "conflict-red-wash": { "role": "status", "displayName": "Conflict Red Wash", "canonical": "#fdecea", "cssVar": "--red-bg" },
+      "chart-series-1": { "role": "data", "displayName": "Series 1", "canonical": "#257de0" },
+      "chart-series-2": { "role": "data", "displayName": "Series 2", "canonical": "#f47230" },
+      "chart-series-3": { "role": "data", "displayName": "Series 3", "canonical": "#00b894" },
+      "chart-series-4": { "role": "data", "displayName": "Series 4", "canonical": "#f2a600", "note": "Labels on this fill are near-black (#0b0b0b)." }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Content-page H1 only." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads on content pages and the business document (26 to 28px)." },
+      "title": { "displayName": "Title", "purpose": "Panel heading, bay card heading, step titles, tile and row heads (17 to 24px)." },
+      "lead": { "displayName": "Lead", "purpose": "Paragraph under a page or section head, Ink Secondary, capped at 62 to 64ch." },
+      "body": { "displayName": "Body", "purpose": "Default text; long-form paragraphs 15.5px at 66ch." },
+      "label": { "displayName": "Label", "purpose": "Section labels, table headers, pin prices." },
+      "caption": { "displayName": "Caption", "purpose": "Status badges, timeline ticks and key, pass field captions." },
+      "figure": { "displayName": "Figure", "purpose": "Totals, KPIs, calculator result and the guest-pass bay number." }
+    },
+    "patterns": [
+      { "name": "booked-hatch", "value": "repeating-linear-gradient(135deg, #c3cad5 0 2px, #eef1f5 2px 6px)", "purpose": "Booked hours on the day timeline, schedule buffers and the timeline key. The system's only pattern." },
+      { "name": "map-tile-soften", "value": "filter: saturate(.45) brightness(1.06) contrast(.92) on .leaflet-tile-pane", "purpose": "Softens OpenStreetMap standard tiles toward white so pins lead." }
+    ],
+    "shadows": [
+      { "name": "float", "value": "0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.10)", "purpose": "Bay card, mobile nav drawer, toast, tooltip." },
+      { "name": "float-small", "value": "0 1px 2px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.06)", "purpose": "Map legend, locate button, zoom control, landmark, active language segment." },
+      { "name": "pin", "value": "0 1px 2px rgba(15,23,42,.18), 0 4px 10px rgba(15,23,42,.14)", "purpose": "Price pins over the map." },
+      { "name": "sheet", "value": "0 -4px 24px rgba(15,23,42,.14)", "purpose": "Mobile bottom sheet." },
+      { "name": "your-window", "value": "0 2px 6px rgba(35,80,200,.35)", "purpose": "Blue selection block on the day timeline." },
+      { "name": "focus-halo", "value": "0 0 0 3px #dbe4fb", "purpose": "Input focus halo (red-wash variant for invalid)." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Card entrance, pin scale, timeline window slide, bottom sheet, mobile drawer." },
+      { "name": "state-change", "value": "200ms", "purpose": "Colour, border and background transitions on buttons, chips, rows, fields." },
+      { "name": "card-in", "value": "350ms, translateY(12px) and opacity", "purpose": "Bay card and toast entrance." },
+      { "name": "pin-scale", "value": "250ms", "purpose": "Pin hover lift and selection scale." },
+      { "name": "sheet", "value": "400ms", "purpose": "Mobile bottom sheet open and close." },
+      { "name": "bar-grow", "value": "800ms", "purpose": "Chart bar fill on reveal." },
+      { "name": "reduced-motion", "value": "durations collapsed to .01ms", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1100px" },
+      { "name": "mobile-shell", "value": "860px" },
+      { "name": "small", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid blue action per view: Reserve, Confirm, Find a bay.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Reserve bay</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; font: 600 15px/1.5 Inter, system-ui, sans-serif; cursor: pointer; transition: background-color .2s, color .2s, transform .1s; } .ds-btn-primary { background: #2350c8; color: #fff; } .ds-btn-primary:hover { background: #1b3f9f; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #2350c8; outline-offset: 2px; } .ds-btn-primary:disabled { background: #d3d9e1; color: #5f6b7d; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet companion action: Back, Change times.",
+      "html": "<button class=\"ds-btn-secondary\">Back</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #eef1f5; color: #0f172a; font: 600 15px/1.5 Inter, system-ui, sans-serif; cursor: pointer; transition: background-color .2s; } .ds-btn-secondary:hover { background: #e4e8ee; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #2350c8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill filter above the bay list; selected inverts to ink.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Free now</button></div>",
+      "css": ".ds-chip { border: 1px solid #d3d9e1; background: #fff; border-radius: 999px; padding: 6px 14px; font: 500 14px/1.5 Inter, system-ui, sans-serif; color: #3c4a5e; cursor: pointer; transition: all .2s; } .ds-chip:hover { border-color: #b8c1cd; } .ds-chip:focus-visible { outline: 2px solid #2350c8; outline-offset: 2px; } .ds-chip[aria-pressed=\"true\"] { background: #0f172a; border-color: #0f172a; color: #fff; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled 44px input with blue focus halo and red invalid state.",
+      "html": "<label class=\"ds-field\"><span>Licence plate</span><input placeholder=\"123 ABC 02\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: Inter, system-ui, sans-serif; } .ds-field > span { font-size: 12px; font-weight: 500; color: #5f6b7d; } .ds-field input { height: 44px; padding: 0 12px; border: 1px solid #d3d9e1; border-radius: 10px; background: #fff; font: 400 15px Inter, system-ui, sans-serif; color: #0f172a; font-variant-numeric: tabular-nums; transition: border-color .2s, box-shadow .2s; } .ds-field input:hover { border-color: #b8c1cd; } .ds-field input:focus { outline: none; border-color: #2350c8; box-shadow: 0 0 0 3px #dbe4fb; } .ds-field input[aria-invalid=\"true\"] { border-color: #b42318; box-shadow: 0 0 0 3px #fdecea; }"
+    },
+    {
+      "name": "Map Price Pins",
+      "kind": "custom",
+      "refersTo": "map-pin",
+      "description": "Signature price pills: free (green ring and dot), taken (dashed and clock), selected (blue).",
+      "html": "<div class=\"ds-pins\"><span class=\"ds-pin ds-free\"><i class=\"ds-dot\"></i><b>300 ₸</b></span><span class=\"ds-pin ds-busy\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>14:00</span><span class=\"ds-pin ds-sel\"><i class=\"ds-dot\"></i><b>300 ₸</b></span></div>",
+      "css": ".ds-pins { display: flex; gap: 16px; padding: 16px; background: #f2f4f7; } .ds-pin { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font: 700 13px/1.2 Inter, system-ui, sans-serif; background: #fff; color: #0f172a; white-space: nowrap; box-shadow: 0 1px 2px rgba(15,23,42,.18), 0 4px 10px rgba(15,23,42,.14); cursor: pointer; transition: transform .25s cubic-bezier(.16,1,.3,1); } .ds-pin:hover { transform: translateY(-2px) scale(1.05); } .ds-pin:focus-visible { outline: 2px solid #2350c8; outline-offset: 3px; } .ds-dot { width: 8px; height: 8px; border-radius: 50%; background: #0b7a36; } .ds-free { box-shadow: inset 0 0 0 1.5px #0b7a36, 0 4px 10px rgba(15,23,42,.16); } .ds-free b { color: #0b7a36; } .ds-busy { color: #4b5768; background: #eef1f5; font-weight: 600; outline: 1.5px dashed #9aa4b2; outline-offset: -1.5px; } .ds-busy svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ds-sel { background: #2350c8; color: #fff; transform: scale(1.12); } .ds-sel .ds-dot { background: #fff; } .ds-sel b { color: #fff; }"
+    },
+    {
+      "name": "Bay List Row",
+      "kind": "card",
+      "refersTo": "bay-row",
+      "description": "List row with bay-number tile, meta, tabular price and status badge.",
+      "html": "<button class=\"ds-bay\" aria-current=\"false\"><span class=\"ds-bay-no\">A12</span><span><span class=\"ds-bay-name\">Nurly Tau, block 2</span><span class=\"ds-bay-meta\">4 min walk · Barrier gate</span><span class=\"ds-status\">Free</span></span><span class=\"ds-bay-price\">300 ₸<small>per hour</small></span></button>",
+      "css": ".ds-bay { width: 100%; max-width: 380px; text-align: left; border: 0; background: #fff; display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: start; padding: 12px 8px; border-radius: 14px; font: 400 15px/1.5 Inter, system-ui, sans-serif; color: #0f172a; cursor: pointer; transition: background-color .2s; } .ds-bay:hover { background: #f5f7fa; } .ds-bay:focus-visible { outline: 2px solid #2350c8; outline-offset: 2px; } .ds-bay[aria-current=\"true\"] { background: #eef2fd; } .ds-bay-no { height: 52px; border-radius: 12px; display: grid; place-items: center; background: #eef1f5; font-weight: 700; } .ds-bay[aria-current=\"true\"] .ds-bay-no { background: #2350c8; color: #fff; } .ds-bay-name { display: block; font-weight: 600; line-height: 1.3; } .ds-bay-meta { display: block; margin-top: 4px; font-size: 13px; color: #5f6b7d; } .ds-status { display: inline-flex; margin-top: 8px; padding: 3px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600; background: #e6f5eb; color: #0b7a36; } .ds-bay-price { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-bay-price small { display: block; font-weight: 500; font-size: 12px; color: #5f6b7d; }"
+    },
+    {
+      "name": "Day Timeline",
+      "kind": "custom",
+      "refersTo": "bay-card",
+      "description": "06 to 24 day bar in the bay card (green free, hatch booked, blue your window, red on conflict), above the sticky card foot holding the live notice, total and Reserve button.",
+      "html": "<div class=\"ds-tl-wrap\"><div class=\"ds-tl\"><div class=\"ds-seg ds-avail\" style=\"left:0;width:100%\"></div><div class=\"ds-seg ds-booked\" style=\"left:22%;width:17%\"></div><div class=\"ds-seg ds-mine\" style=\"left:50%;width:11%\"></div></div><div class=\"ds-ticks\"><span>06</span><span>12</span><span>18</span><span>24</span></div><div class=\"ds-card-foot\"><div class=\"ds-notice\">This window is free.</div><div class=\"ds-total\"><span><small>2 h · 300 ₸/h</small><strong>600 ₸</strong></span><button class=\"ds-reserve\">Reserve</button></div></div></div>",
+      "css": ".ds-tl-wrap { width: 360px; font-family: Inter, system-ui, sans-serif; } .ds-tl { position: relative; height: 40px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d3d9e1; overflow: hidden; } .ds-seg { position: absolute; top: 0; bottom: 0; } .ds-avail { background: #e6f5eb; box-shadow: inset 0 0 0 1px #b9dfc6; } .ds-booked { background: repeating-linear-gradient(135deg, #c3cad5 0 2px, #eef1f5 2px 6px); } .ds-mine { top: 6px; bottom: 6px; border-radius: 6px; background: rgba(35,80,200,.9); box-shadow: 0 2px 6px rgba(35,80,200,.35); transition: left .3s cubic-bezier(.16,1,.3,1), width .3s cubic-bezier(.16,1,.3,1); } .ds-mine.conflict { background: rgba(180,35,24,.85); } .ds-ticks { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11.5px; color: #5f6b7d; font-variant-numeric: tabular-nums; } .ds-card-foot { position: sticky; bottom: 0; margin-top: 12px; padding-bottom: 4px; background: #fff; border-radius: 0 0 20px 20px; } .ds-notice { padding: 10px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.4; background: #e6f5eb; color: #0b7a36; } .ds-notice.err { background: #fdecea; color: #b42318; } .ds-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 14px; border-top: 1px solid #e4e8ee; } .ds-total small { display: block; color: #5f6b7d; font-size: 13px; } .ds-total strong { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .ds-reserve { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #2350c8; color: #fff; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; } .ds-reserve:hover { background: #1b3f9f; } .ds-reserve:active { transform: translateY(1px); } .ds-reserve:focus-visible { outline: 2px solid #2350c8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Guest Pass",
+      "kind": "card",
+      "refersTo": "pass-head",
+      "description": "Confirmation ticket: blue header, big bay number, access code, tear line, time grid.",
+      "html": "<div class=\"ds-pass\"><div class=\"ds-pass-head\"><span>Guest pass</span><span class=\"ds-ok\">Confirmed</span></div><div class=\"ds-pass-body\"><div class=\"ds-pass-bay\">A12</div><div class=\"ds-pass-code\"><small>Access code</small><b>PW-4821</b></div><div class=\"ds-pass-grid\"><div><small>Date</small><b>12 Dec</b></div><div><small>Arrive</small><b>14:00</b></div><div><small>Leave</small><b>16:00</b></div></div></div></div>",
+      "css": ".ds-pass { width: 340px; border-radius: 18px; overflow: hidden; border: 1px solid #e4e8ee; background: #fff; font: 400 15px/1.5 Inter, system-ui, sans-serif; color: #0f172a; } .ds-pass-head { background: #2350c8; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; } .ds-ok { background: rgba(255,255,255,.16); padding: 4px 10px; border-radius: 999px; font-size: 12.5px; } .ds-pass-body { padding: 18px; display: grid; grid-template-columns: 1fr auto; gap: 14px 16px; align-items: end; } .ds-pass-bay { font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; } .ds-pass-code { text-align: right; } .ds-pass-code small, .ds-pass-grid small { display: block; font-size: 11.5px; color: #5f6b7d; } .ds-pass-code b { font-size: 18px; } .ds-pass-grid { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-top: 1px dashed #d3d9e1; padding-top: 14px; } .ds-pass-grid b { font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Sticky 64px bar: logo, underlined nav, EN/RU switch.",
+      "html": "<header class=\"ds-top\"><span class=\"ds-brand\">ParkWindow</span><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Map</a><a href=\"#\">How it works</a><a href=\"#\">For hosts</a></nav><div class=\"ds-lang\"><button aria-pressed=\"true\">EN</button><button aria-pressed=\"false\">RU</button></div></header>",
+      "css": ".ds-top { height: 64px; display: flex; align-items: center; gap: 32px; padding: 0 24px; background: rgba(255,255,255,.96); border-bottom: 1px solid #e4e8ee; font-family: Inter, system-ui, sans-serif; } .ds-brand { font-weight: 700; font-size: 19px; letter-spacing: -0.02em; color: #0f172a; } .ds-nav { display: flex; gap: 4px; height: 100%; } .ds-nav a { display: flex; align-items: center; padding: 0 14px; color: #3c4a5e; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .2s, border-color .2s; } .ds-nav a:hover { color: #0f172a; } .ds-nav a:focus-visible { outline: 2px solid #2350c8; outline-offset: 2px; } .ds-nav a[aria-current=\"page\"] { color: #2350c8; border-bottom-color: #2350c8; } .ds-lang { margin-left: auto; display: flex; background: #eef1f5; border-radius: 10px; padding: 3px; } .ds-lang button { border: 0; background: transparent; padding: 5px 10px; border-radius: 8px; font: 600 13px Inter, system-ui, sans-serif; color: #5f6b7d; cursor: pointer; } .ds-lang button[aria-pressed=\"true\"] { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.06); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Confirmed Bay",
+    "overview": "ParkWindow plays the parking-app category straight, at the craft of a top ride-hailing and maps product: a white ground, a softened street map, price pins that read at a glance, and one blue that always means \"this is yours\". Every screen answers the same question with less doubt than the one before it: which bay, which hours, and what you show at the gate. Certainty is the aesthetic; decoration and invented proof are refused.\n\nThe map leads and everything else floats over it or sits beside it. The OpenStreetMap standard tiles are desaturated and lifted toward white (`saturate(.45) brightness(1.06) contrast(.92)` on the tile pane) so the pins, not the streets, carry the colour. Content pages (how it works, hosts, business plan, bookings) drop the map and become calm bordered documents on the same white, with the same blue reserved for selection, figures and actions.\n\nAvailability has a fixed visual grammar that runs from the map pin to the day timeline to the guest pass: green ring and dot for free, grey dashed outline and clock for taken, diagonal hatch for booked hours, solid blue for your window, red when your window collides.",
+    "keyCharacteristics": [
+      "White, map-first, with a desaturated street map so price pins lead.",
+      "One brand blue for selection, prices, primary actions and \"your window\"; green only for free; amber only for warnings.",
+      "Inter with tabular numerals everywhere a time, price or count appears.",
+      "Soft, gently rounded surfaces (10 to 22px radii); shadows only on things that float over the map.",
+      "State is never carried by colour alone: dashed outlines, clock icons and hatching double every status."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Signal Blue means selected, yours, or act; if a blue element is none of those, it is wrong.", "section": "colors" },
+      { "name": "The Availability Grammar Rule", "body": "Free is green ring plus dot, taken is grey dashed plus clock, booked is hatch, your window is blue, a clash is red; the same mapping holds on pins, list badges, timelines and legends.", "section": "colors" },
+      { "name": "The Amber Means Caution Rule", "body": "Amber appears only on warnings and the proposal-status pill, never as an accent.", "section": "colors" },
+      { "name": "The Tabular Numbers Rule", "body": "Every price, time, count, tick and table figure uses `font-variant-numeric: tabular-nums`; only the guest-pass bay number and access code opt out.", "section": "typography" },
+      { "name": "The Float-Only Shadow Rule", "body": "If a surface does not sit over the map or over other content, it gets a 1px Hairline border and no shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Signal Blue (#2350c8) for selection, your window, prices on pins, figures and primary actions only.",
+      "Do double every availability state with a non-colour cue: green ring plus dot, dashed outline plus clock, hatch for booked hours.",
+      "Do set every time, price and count in Inter with tabular numerals.",
+      "Do keep the base map softened (`saturate(.45) brightness(1.06) contrast(.92)`) so pins lead.",
+      "Do float only what sits over the map or page (pins, bay card, map controls, sheet, toast); border everything else with 1px #e4e8ee.",
+      "Do use the chart series in order #257de0, #f47230, #00b894, #f2a600, with dark labels on #f2a600.",
+      "Do keep controls at 44px minimum height and give every interactive element the 2px blue focus outline."
+    ],
+    "donts": [
+      "Don't introduce a second accent hue or use amber or green decoratively.",
+      "Don't put eyebrow or kicker labels above headings; a small label belongs on a card only when it carries data (a date range, a phase).",
+      "Don't add decorative gradients; the only pattern in the system is the booked-hours hatch.",
+      "Don't add shadows to bordered content surfaces or use hard offset shadows.",
+      "Don't use glyph or emoji icons; icons are inline 2px-stroke SVGs.",
+      "Don't invent testimonials, ratings, partner logos or usage figures; proposal numbers stay labelled as illustrative."
+    ]
+  }
+}

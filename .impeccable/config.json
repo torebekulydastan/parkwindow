@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-10T19:20:21.522Z",
+        "reason": "User chose the category-standard look (Yandex Go bar); Operate surface needs a workhorse face with full Cyrillic for the RU switch"
+      }
+    ]
+  }
+}

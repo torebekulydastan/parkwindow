@@ -1,0 +1,7 @@
+# Design-tool working files (screenshots, drafts, caches) — not part of the site
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/live/
+.impeccable/hook.cache.json
+.impeccable/config.local.json

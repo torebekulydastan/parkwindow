@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ParkWindow</title>
+<meta name="description" content="ParkWindow: reserve a private parking bay by the hour near Nurly Tau, Almaty. Pilot demo.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#/map" aria-label="ParkWindow home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2350c8"/><path d="M11 24V8h6.2a5.3 5.3 0 0 1 0 10.6H11" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+    <span>ParkWindow</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#/map" data-route="map" data-i18n="nav.map">Find parking</a>
+    <a href="#/how" data-route="how" data-i18n="nav.how">How it works</a>
+    <a href="#/hosts" data-route="hosts" data-i18n="nav.hosts">For hosts</a>
+    <a href="#/business" data-route="business" data-i18n="nav.business">Business idea</a>
+    <a href="#/bookings" data-route="bookings" class="nav-mobile-only" data-i18n="nav.bookings">My bookings</a>
+  </nav>
+  <div class="top-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="btn btn-ghost bookings-link" href="#/bookings" data-route="bookings">
+      <span class="ico" data-ico="ticket"></span><span data-i18n="nav.bookings">My bookings</span><span class="count" id="bookingCount" hidden></span>
+    </a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="ico" data-ico="menu"></span><span class="sr" data-i18n="menu">Menu</span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- MAP -->
+  <section class="view view-map" data-view="map" aria-labelledby="mapTitle">
+    <aside class="panel" id="panel">
+      <button type="button" class="sheet-handle" id="sheetHandle" aria-expanded="false"><span></span><span class="sr" data-i18n="map.toggleList">Show list</span></button>
+      <div id="routeBoxPanel"></div>
+      <div class="panel-head">
+        <h1 id="mapTitle" data-i18n="map.title">Free bays near Nurly Tau</h1>
+        <p class="muted" id="mapSummary"></p>
+        <button type="button" class="when-chip" id="whenChip"></button>
+      </div>
+      <form class="when" id="whenForm" onsubmit="return false">
+        <label class="field"><span data-i18n="map.date">Date</span><input type="date" id="fDate"></label>
+        <label class="field"><span data-i18n="map.arrive">Arrive</span><select id="fStart"></select></label>
+        <label class="field"><span data-i18n="map.leave">Leave</span><select id="fEnd"></select></label>
+      </form>
+      <div class="chips" role="group" aria-label="Filter" id="chips">
+        <button type="button" class="chip" data-filter="free" aria-pressed="true" data-i18n="map.onlyFree">Free for my time</button>
+        <button type="button" class="chip" data-filter="all" aria-pressed="false" data-i18n="map.all">All bays</button>
+      </div>
+      <ul class="bay-list" id="bayList"></ul>
+      <p class="demo-note"><span class="ico" data-ico="info"></span><span data-i18n="demoNote">Pilot demo. Bays, hosts and addresses are samples; bookings stay on this device and no money is charged.</span></p>
+    </aside>
+    <div class="map-wrap">
+      <div id="map" role="application" aria-label="Map of parking bays"></div>
+      <div id="routeBoxMap" class="route-box-map"></div>
+      <button type="button" class="map-cta" id="nearestBtn"><span class="ico" data-ico="nav"></span><span data-i18n="dir.nearest">Nearest free bay</span></button>
+      <button type="button" class="map-btn" id="recenter"><span class="ico" data-ico="locate"></span><span data-i18n="map.recenter">Nurly Tau</span></button>
+      <div class="legend-map" aria-hidden="true">
+        <span><i class="dot dot-free"></i><span data-i18n="map.legFree">Free</span></span>
+        <span><i class="dot dot-busy"></i><span data-i18n="map.legBusy">Taken at this time</span></span>
+      </div>
+      <section class="bay-card" id="bayCard" hidden aria-live="polite"></section>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="view page" data-view="how" hidden></section>
+  <!-- HOSTS -->
+  <section class="view page" data-view="hosts" hidden></section>
+  <!-- BUSINESS -->
+  <section class="view page" data-view="business" hidden></section>
+  <!-- BOOKINGS -->
+  <section class="view page" data-view="bookings" hidden></section>
+</main>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
